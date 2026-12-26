@@ -56,8 +56,8 @@
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var ok = true, first = null;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { setErr('e-email', email, val('email') ? (ES ? 'Ese email no se ve bien.' : 'That email doesn’t look right.') : (ES ? 'Pon tu email pa’ poder contestarte.' : 'Add your email so I can write back.')); ok = false; first = first || email; }
-    if (val('message').length < 10) { setErr('e-msg', msg, ES ? 'Cuéntame un poquito más: una o dos oraciones es perfecto.' : 'Tell me a little more: a sentence or two is perfect.'); ok = false; first = first || msg; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { setErr('e-email', email, val('email') ? (ES ? 'Ese email no se ve bien.' : 'That email doesn’t look right.') : (ES ? 'Pon tu email pa’ que podamos contestarte.' : 'Add your email so we can write back.')); ok = false; first = first || email; }
+    if (val('message').length < 10) { setErr('e-msg', msg, ES ? 'Cuéntanos un poquito más: una o dos oraciones es perfecto.' : 'Tell us a little more: a sentence or two is perfect.'); ok = false; first = first || msg; }
     if (!ok) { first.focus(); return; }
     var game = (form.querySelector('input[name=game]:checked') || {}).value || '';
     var topic = (form.querySelector('input[name=topic]:checked') || {}).value || '';
@@ -86,7 +86,7 @@
     }).then(function (r) {
       if (!r.ok) throw new Error('send failed');
       form.reset();
-      doneH.textContent = ES ? '¡Gracias! Tu mensaje ya va de camino.' : '¡Gracias! Your message is on its way to me.';
+      doneH.textContent = ES ? '¡Gracias! Tu mensaje ya va de camino.' : '¡Gracias! Your message is on its way to us.';
       if (doneP) doneP.hidden = true;
       done.hidden = false; done.focus();
     }).catch(openMail).then(function () {
