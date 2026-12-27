@@ -473,3 +473,17 @@ html:lang(es) .doc h1{overflow-wrap:anywhere}
   .js .round-copy .measure-copy{display:block;visibility:hidden;pointer-events:none;user-select:none}
   .playground:has(.round-copy) .split>div:first-child{padding-right:0}
 }
+
+
+/* G1-76 — local type, no change to the two preserved game pages */
+@font-face{font-family:Geist;src:url("/fonts/Geist.ttf") format("truetype");font-weight:100 900;font-display:swap}
+body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,sans-serif;font-family:var(--font);--leaf:#9df9a5;--paper:#f5f5f7;--charcoal:#080809}
+.studio :is(h1,h2,h3,.display):not(.keep-type){font-family:var(--display);font-weight:700;letter-spacing:-.038em;font-style:normal}
+.studio :is(button,.btn,.strong,.quiet){font-family:var(--font);font-weight:600}
+.studio .site-nav a{font-weight:500}
+.studio :is(button,a,summary):focus-visible{outline:3px solid #398afa;outline-offset:4px}
+.studio .world.w5{--font:"Inter Tight",system-ui,sans-serif;font-family:var(--font)}
+.studio .world.w5 .words h2{font-family:var(--font);letter-spacing:-.065em;font-weight:830}
+.studio .world.w5 .strong{font-weight:720}
+.studio .pledges .t strong{font-weight:700;color:#ffcf83}
+@font-face{font-family:Satoshi;src:url("/fonts/Satoshi-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
