@@ -558,6 +558,54 @@ body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,
 
 }
 @media(max-height:690px),(prefers-reduced-motion:reduce){.motion .front #deuce-deuce .split{top:auto;min-height:0}}
+/* G1-78 and G3-42: preserve all campaign statements in the source. */
+.front .cause-sec{max-width:none;width:100%;background:var(--charcoal);color:var(--paper);padding:10px 0 0;border-top:10px solid white}
+.front .cause-band{max-width:1040px;margin:auto;padding:32px 24px 58px;background:none;border-radius:0}
+.front .cause-band .sslogo{width:104px;margin:0 auto 8px}
+.front .cause-band .kicker{font-family:var(--font);letter-spacing:0;text-transform:none;font-size:1.05rem}
+.front .cause-band h2,.front .aboutPG h2{font-size:clamp(2rem,5vw,3.8rem);max-width:none;line-height:1.08;margin:14px auto 20px;text-wrap:balance}
+.front .cause-band p{font-size:clamp(1rem,1.5vw,1.19rem);max-width:748px;color:#c6c6ca}
+.front .pledges,.front .cause-pts{max-width:100%;margin:32px auto 0;gap:0}
+.front .pledges{border-block:1px solid #343438;padding-block:24px}
+.front .pledges li,.front .cause-pts li{border:none;border-radius:0;background:none;padding:16px 24px}
+.front .pledges li:first-child{padding-top:44px;border-right:1px solid #343438}
+.front .pledges .soon{font-size:.95rem;line-height:28px;letter-spacing:0;text-transform:none;color:#f7c97a;margin:0}
+.front .pledges .num{font-family:var(--display);font-weight:700;font-size:clamp(4.3rem,6.5vw,5.4rem);color:#f7c97a}
+.front .pledges span.t,.front .cause-pts span{color:#c6c6ca}
+.front .pledges span.t{font-size:1.04rem}
+.front .cause-pts{margin:18px auto 32px}
+.front .cause-pts b{color:white;font-size:1.1rem;font-weight:600}
+.front .cause-band .btn-primary{background:#f7c97a;color:#080809}
+.front .cause-band .link{color:white}
+.front .aboutPG{background:var(--paper);width:100%;text-align:center;padding:65px 22px;color:#1d1d1f;border-top:10px solid white}
+.front .aboutPG .eyeline{color:#006747;text-transform:none;font-weight:500;font-size:1.04rem;letter-spacing:-.02em}
+.front .aboutPG p{max-width:750px;margin:20px auto;color:#4b4b50;font-size:clamp(1.06rem,1.8vw,1.44rem);text-wrap:balance}
+.front .site-foot{margin:0;background:var(--charcoal);color:var(--paper)}
+.front .site-foot .wrap{max-width:1000px}
+.front .site-foot .brand span{font-size:1.42rem}
+.front .foot-top p{margin:12px 0;color:#c6c6ca}
+.front .site-foot .foot-links{display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:clamp(30px,7vw,110px);row-gap:0}
+.front .site-foot .foot-links a{color:#f5f5f7;font-size:.94rem;padding:4px 0}
+.front .foot-links a:hover{text-decoration:underline}
+.front .foot-mail{color:var(--leaf);font-size:1rem}
+.front .foot-legal{color:#c6c6ca}
+@media(max-width:639px){
+ .front .cause-band{padding:24px 21px 45px}
+ .front .cause-band .sslogo{width:80px}
+ .front .pledges{padding:0}
+ .front .pledges li,.front .pledges li:first-child{border-right:0;padding:28px 0}
+ .front .pledges li+li{border-top:1px solid #343438}
+ .front .cause-pts li{padding:12px 0}
+ .front .site-foot .foot-links{width:100%;column-gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .front .site-foot .foot-links a{padding:8px 0}
+}
+.front .w1.showpiece .words p{max-width:38ch;font-size:clamp(1rem,1.4vw,1.22rem)}
+.front .w1.showpiece .domino-art{margin-top:-4%}
+
+.front .showpiece .phase-title{position:static;display:block;height:1.4em;margin-top:0;font-size:.8rem;color:#ffecaf}
+
+.front .showpiece .island{aspect-ratio:756/650}
+
 .front .showpiece{overflow:hidden}
 .front .showpiece .island .sea{left:0}
 .front .showpiece.w2 .feature{max-width:min(100%,500px)}
