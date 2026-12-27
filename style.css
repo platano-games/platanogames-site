@@ -459,3 +459,17 @@ html:lang(es) .doc h1{overflow-wrap:anywhere}
 .mast h1 .hl{display:block;color:inherit}.mast h1 .grad{display:inline;color:var(--mint)}
 
 .cover.w2 img{object-fit:cover;object-position:50% 95%}.island[data-phase="0"] .beam{opacity:.3}
+
+/* ISLAS phone study: fixed crop, lamp and captions */
+.round-copy .measure-copy{display:none}
+@media(max-width:800px){
+  .world.w2 .feature,.motion .world.w2.hold .feature{width:min(100%, 480px)}
+  .island .sea,.island[data-phase="0"] .sea{bottom:-13%;transform:none}
+  .island .beam{top:22%}
+  .island .shine{top:35%}
+  .island[data-phase="0"] .shine{opacity:.35}
+  .js .round-copy{display:grid;grid-template-columns:minmax(0,1fr)}
+  .js .round-copy p{grid-area:1 / 1}
+  .js .round-copy .measure-copy{display:block;visibility:hidden;pointer-events:none;user-select:none}
+  .playground:has(.round-copy) .split>div:first-child{padding-right:0}
+}
