@@ -30,7 +30,14 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/Geist.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/style.css?v=ebe4e780">
-<style>
+<style>@font-face{font-family:Geist;src:url("/fonts/Geist.ttf") format("truetype");font-weight:100 900;font-display:swap}
+body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,sans-serif;font-family:var(--font);--leaf:#9df9a5;--paper:#f5f5f7;--charcoal:#080809}
+.studio :is(h1,h2,h3,.display):not(.keep-type){font-family:var(--display);font-weight:700;letter-spacing:-.038em;font-style:normal}
+.studio :is(button,.btn,.strong,.quiet){font-family:var(--font);font-weight:600}
+.studio .site-nav a{font-weight:500}
+.studio :is(button,a,summary):focus-visible{outline:3px solid #398afa;outline-offset:4px}
+@font-face{font-family:Satoshi;src:url("/fonts/Satoshi-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
 .cause-band .sslogo{display:block;width:clamp(120px,24vw,170px);height:auto;margin:0 auto 1.2rem}
 .pledges{list-style:none;padding:0;margin:0 auto 1.8rem;max-width:44rem;display:grid;gap:1rem}
 @media (min-width:640px){.pledges{grid-template-columns:1fr 1fr}}
@@ -51,10 +58,104 @@ body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,
 .studio :is(button,.btn,.strong,.quiet){font-family:var(--font);font-weight:600}
 .studio .site-nav a{font-weight:500}
 .studio :is(button,a,summary):focus-visible{outline:3px solid #398afa;outline-offset:4px}
-@font-face{font-family:Satoshi;src:url("/fonts/Satoshi-Bold.woff2") format("woff2");font-weight:700;font-display:swap}</style></head><body class="studio"><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/img/icon-512.png" alt="" width="40" height="40"><span>Platano Games</span></a><nav class="site-nav" aria-label="Main"><a href="/games/">Games</a><a href="/story/">Our story</a><a href="/impact/">Impact</a><a href="/press.html">Press</a><a href="/support.html">Support</a><details class="drop"><summary>Menu +</summary><div><a href="/games/">Games</a><a href="/story/">Our story</a><a href="/impact/">Impact</a><a href="/press.html">Press</a><a href="/support.html">Support</a></div></details><a class="lang" hreflang="es" lang="es" href="/es/deuce-deuce/">ES</a></nav></div></header><main id="main"><section class="world w0 hold" id="deuce-deuce"><div class="wrap split"><div class="words"><div class="mini"><img src="/img/games/deuce-deuce-icon.webp" alt="Deuce Deuce"><span class="counter">01 / 06　·　Coming soon</span></div><h1>Deuce Deuce</h1><p>Two-player Spades. Draft your hand, call your bid, bring the trash talk.</p><div class="actions"><a class="strong" href="#inside">How it works <span aria-hidden="true">→</span></a><a class="quiet" href="#cause-title">Supports Stay Stokedd</a></div><div class="meter" aria-hidden="true"><i></i></div></div><div class="feature"><div class="movie" role="img" aria-label="Big Joker, ruby two of diamonds, black two of spades and Lil Joker in a fan."><img class="still" src="/art/deal.jpg" alt=""><img class="layer" src="/art/logo-title-top.webp" alt=""><img class="layer" src="/art/logo-title-bot.webp" alt=""><i class="flash"></i><img class="layer playing" src="/art/face-0.png" alt=""><img class="layer playing" src="/art/face-3.png" alt=""><img class="layer playing" src="/art/face-2.png" alt=""><img class="layer playing" src="/art/face-1.png" alt=""></div></div></div></section><div class="wrap storyPG" id="inside"><img class="signature" src="/art/deuce-wordmark.webp" alt="Deuce Deuce"><h2>Two jokers. Two deuces.</h2><p class="pitch">Two players, no partners. Draft your 13 cards one choice at a time: keep the card you see or risk the one underneath. Then call your bid and go take it. It started on a 2018 deployment when there weren’t enough people for a full game of Spades.</p><div class="stores"><span class="store" role="img" aria-label="App Store: Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm5 15.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span><small>Coming soon</small><b>App Store</b></span></span><span class="store" role="img" aria-label="Google Play: Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm5 15.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span><small>Coming soon</small><b>Google Play</b></span></span></div><p class="g-note">Rules and help live on the <a href="https://playdeucedeuce.github.io/">Deuce Deuce site</a>. English y español.</p></div><section class="wrap playground" id="explore"><div class="split"><div><span class="eyeline">Deuce Deuce</span><h2>You bid four. How many did you take?</h2><div class="choices"><button type="button" aria-pressed="true" data-copy="Down one. You lose 40 points in Classic." data-src="/art/face-2.png" data-alt="Two of spades">3</button><button type="button" aria-pressed="false" data-copy="Right on the bid. You earn 40 points in Classic." data-src="/art/face-1.png" data-alt="Two of diamonds">4</button></div><p aria-live="polite">Down one. You lose 40 points in Classic.</p><noscript><ul><li><b>4</b> · Right on the bid. You earn 40 points in Classic.</li></ul></noscript></div><img class="detailpic desk" src="/art/face-2.png" alt="Two of spades"></div></section><section class="wrap bento" aria-labelledby="feat-title">
-    <div class="bento-head reveal"><span class="caps kicker">Qué trae</span><h2 id="feat-title">What’s on the table.</h2></div>
-    <ul><li class="reveal"><span class="n">01</span><h3>Draft your own hand</h3><p>Keep the card you see or risk the one underneath. You build your hand one decision at a time.</p></li><li class="reveal"><span class="n">02</span><h3>Jokers and deuces on top</h3><p>Two jokers and two deuces sit above every other trump. That’s the name, and that’s the fight.</p></li><li class="reveal"><span class="n">03</span><h3>Classic</h3><p>Bid four and take four for 40 points. Miss your bid and lose 40.</p></li><li class="reveal"><span class="n">04</span><h3>Deuce Deuce Battle</h3><p>Your books turn into damage. If you both go down together, it’s Sudden Death.</p></li><li class="reveal"><span class="n">05</span><h3>Story Mode</h3><p>Help Ace win back the card room, one rival at a time.</p></li><li class="reveal"><span class="n">06</span><h3>Daily Hand</h3><p>Everyone gets the same deal. See how you stack up against King Berto.</p></li></ul>
-  </section><section class="wrap cause-sec" aria-labelledby="cause-title">
+@font-face{font-family:Satoshi;src:url("/fonts/Satoshi-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+#deuce-deuce{background:#0c090e;color:#fff;--foil:#f1c76e}
+#deuce-deuce .split{width:100%;max-width:none;height:max(620px,100svh - 68px);min-height:0;display:block;overflow:hidden;padding:0;text-align:center;isolation:isolate}
+#deuce-deuce .split>*{position:absolute;left:50%;transform:translateX(-50%);margin:0}
+#deuce-deuce .duo{width:100%;height:100%;top:0;background:radial-gradient(ellipse 40% 66% at 8% 44%,#9e2312aa,transparent),radial-gradient(ellipse 40% 66% at 92% 44%,#652293aa,transparent);opacity:calc(1 - var(--view,0)*.87);mask-image:linear-gradient(black 52%,transparent 78%)}
+.duo img{position:absolute;top:44%;width:min(40vw,73svh);transform:translate(-50%,-50%);left:8%}
+.duo img+img{left:92%}
+#deuce-deuce h1,#inside small,.dd-modes small{font:700 12px/1.4 var(--font,sans-serif);text-transform:uppercase;letter-spacing:.2em;color:var(--foil)}
+#deuce-deuce h1{top:17%;width:100%}
+#deuce-deuce h1 span{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#deuce-deuce .feature{width:min(60vw,94svh);top:42%;transform:translate(-50%,-50%);pointer-events:none}
+#deuce-deuce strong{font:700 clamp(28px,3.4vw,52px)/1.1 var(--display,sans-serif);letter-spacing:-.045em;top:61%;width:100%;opacity:calc(1 - var(--view,0)*2)}
+#deuce-deuce .dd-action{bottom:8%;width:100%}
+.dd-action a,.dd-demo button{display:inline-block;font:600 15px/1.25 var(--font,sans-serif);border:none;border-radius:50px;background:#f1c76e;color:#100d08;padding:14px 24px;text-decoration:none;cursor:pointer}
+.dd-action small{display:block;margin-top:20px;color:#d0c9d0}
+.dd-action a:hover,.dd-demo button:hover{filter:brightness(1.12)}
+#inside,.dd-modes{padding:clamp(76px,10vw,155px) 0;--foil:#f1c76e;color:white;background:radial-gradient(ellipse at 72% 42%,#125643,#05261e 55%,#031712)}
+#inside .wrap,.dd-modes .wrap{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:center}
+#inside h2,.dd-modes h2#feat-title,#main .dd-modes h2{font-size:clamp(44px,6.4vw,94px);line-height:.99;letter-spacing:-.06em;margin:20px 0}
+#inside p,.dd-modes p{font-size:clamp(17px,1.5vw,22px);line-height:1.5;max-width:38ch;margin:0;opacity:.83}
+.dd-demo{text-align:center}
+.dd-pair{display:flex;justify-content:center;padding:8% 0 10%}
+.dd-pair>div{width:39%;aspect-ratio:640/912;position:relative;transform:rotate(-9deg);filter:drop-shadow(0 16px 14px #0019)}
+.dd-pair>div+div{transform:rotate(9deg);margin-left:-3%}
+.dd-pair img,.dd-four img{width:100%;height:auto}
+.dd-back{position:absolute;inset:1%;border-radius:6%;border:5px solid #f9eacb;background:repeating-radial-gradient(ellipse,#d4984d50 0 1px,transparent 1px 5px),#5b101b;display:grid;place-items:center;outline:2px solid #e4bc73;outline-offset:-7px}
+.dd-back img{width:84%;filter:drop-shadow(0 4px 5px #000)}
+.dd-demo [hidden],.open .dd-back{display:none}
+.dd-pair.open>div:not(.won){opacity:.65}
+.dd-pair.open .won{transform:translateY(-7%) rotate(0);z-index:1}
+.dd-opts{display:flex;justify-content:center;gap:12px}
+.dd-opts button{min-width:36%;padding-inline:16px}
+.dd-opts button+button{color:white;background:#ffffff15;box-shadow:inset 0 0 0 1px #fff8}
+.dd-demo [role]{font-size:16px;margin:18px auto 0;max-width:36ch;min-height:3em}
+.dd-modes{background:#faf5eb;color:#211419;--foil:#953028}
+.dd-modes .wrap{row-gap:100px}
+.dd-four{display:flex;align-items:center;justify-content:center;padding-block:8%}
+.dd-four img{width:30%;transform:translateY(10%) rotate(-17deg);filter:drop-shadow(0 6px 6px #34190744)}
+.dd-four img+img{margin-left:-9%;transform:rotate(-6deg)}
+.dd-four img:nth-child(3){transform:rotate(6deg)}
+.dd-four img:last-child{transform:translateY(10%) rotate(17deg)}
+.dd-modes details{border-bottom:1px solid #21141940}
+.dd-modes summary{cursor:pointer;display:flex;align-items:center;gap:14px;padding-block:21px;font-size:clamp(19px,2vw,32px);font-weight:650;letter-spacing:-.035em}
+.dd-modes summary:after{content:'+';margin-left:auto}
+.dd-modes details[open] summary:after{content:'−'}
+.dd-modes details p{padding-bottom:22px}
+.dd-close>img{border-radius:22%}
+@media(prefers-reduced-motion:no-preference){.dd-pair>div{transition:transform .35s,opacity .35s}}
+@media(max-width:760px){
+ #deuce-deuce .split{height:max(640px,100svh - 60px)}
+ #deuce-deuce h1{top:8%}
+ #deuce-deuce .duo{mask-image:linear-gradient(black 36%,transparent 54%)}
+ .duo img{top:31%;width:min(66vw,34svh);left:21%}
+ .duo img+img{left:79%}
+ #deuce-deuce .feature{top:52%;width:min(110vw,65svh)}
+ #deuce-deuce strong{top:71%;font-size:clamp(23px,7.6vw,34px)}
+ #deuce-deuce .dd-action{bottom:6%}
+ #inside .wrap,.dd-modes .wrap{grid-template-columns:100%;gap:32px}
+ .dd-modes #feat-title{padding-top:52px}
+}
+#deuce-deuce .movie:not(.active-cut) .still{display:none}
+#deuce-deuce .movie:not(.active-cut) img.layer{display:block;width:67%;top:23%}
+#deuce-deuce .movie:not(.active-cut) img.playing{width:24%;top:71%;left:20%;transform:translate(-50%,-50%) rotate(-23deg)}
+#deuce-deuce .movie:not(.active-cut) img:nth-child(6){left:80%;transform:translate(-50%,-50%) rotate(23deg)}
+#deuce-deuce .movie:not(.active-cut) img:nth-child(7){left:60%;top:64%;transform:translate(-50%,-50%) rotate(8deg)}
+#deuce-deuce .movie:not(.active-cut) img:nth-child(8){left:40%;top:64%;transform:translate(-50%,-50%) rotate(-8deg)}
+#deuce-deuce .split:has(.movie:not(.active-cut)) strong{visibility:hidden}
+#deuce-deuce .split:has(.movie:not(.active-cut)) .duo{opacity:.15}
+#deuce-deuce h1{opacity:calc(1 - var(--view,0)*1.8)}
+#deuce-deuce .split:has(.movie:not(.active-cut)) h1{opacity:0}
+#deuce-deuce .feature{width:min(60vw,82svh)}
+@media(max-width:760px){
+ #deuce-deuce .feature{width:min(110vw,65svh);top:calc(52% - var(--view,0)*10%)}
+ #deuce-deuce .split:has(.movie:not(.active-cut)) .feature{top:42%}
+ #deuce-deuce .duo{mask-image:linear-gradient(black 34%,transparent 46%)}
+}
+@media(min-width:761px){#deuce-deuce .duo{mask-image:linear-gradient(black 45%,transparent 70%)}}
+</style></head><body class="studio"><a class="skip" href="#main">Skip to content</a><header class="site-head"><div class="wrap"><a class="brand" href="/"><img src="/img/icon-512.png" alt="" width="40" height="40"><span>Platano Games</span></a><nav class="site-nav" aria-label="Main"><a href="/games/">Games</a><a href="/story/">Our story</a><a href="/impact/">Impact</a><a href="/press.html">Press</a><a href="/support.html">Support</a><details class="drop"><summary>Menu +</summary><div><a href="/games/">Games</a><a href="/story/">Our story</a><a href="/impact/">Impact</a><a href="/press.html">Press</a><a href="/support.html">Support</a></div></details><a class="lang" hreflang="es" lang="es" href="/es/deuce-deuce/">ES</a></nav></div></header><main id="main"><section class="world w0 hold" id="deuce-deuce"><div class="split">
+ <div class="duo" aria-hidden="true"><img src="/art/card-art-big-joker.webp" alt=""><img src="/art/card-art-lil-joker.webp" alt=""></div>
+ <h1><span>Deuce Deuce</span>Two-player Spades</h1>
+ <div class="feature"><div class="movie" role="img" aria-label="Big Joker, ruby two of diamonds, black two of spades and Lil Joker in a fan."><img class="still" src="/art/deal.jpg" alt=""><img class="layer" src="/art/logo-title-top.webp" alt=""><img class="layer" src="/art/logo-title-bot.webp" alt=""><i class="flash"></i><img class="layer playing" src="/art/face-0.png" alt=""><img class="layer playing" src="/art/face-3.png" alt=""><img class="layer playing" src="/art/face-2.png" alt=""><img class="layer playing" src="/art/face-1.png" alt=""></div></div>
+ <strong>No partner. No excuses.</strong>
+ <div class="dd-action"><a href="#inside">Make your pick ↓</a><small>Coming soon to iOS and Android</small></div>
+ </div></section>
+ <section class="dd-pick" id="inside"><div class="wrap" id="explore">
+ <div><small>Your first pick</small>
+ <h2>Keep it or<br>risk it?</h2>
+ <p>Build a hand of 13 cards, one choice at a time. Keep the card you see or take the one underneath. Then bid how many tricks you’ll win.</p></div>
+ <div class="dd-demo"><div class="dd-pair"><div><img src="/art/face-2.png" alt="two of spades" width="640" height="912"></div><div><img hidden src="/art/face-0.png" alt="Big Joker" width="640" height="912"><div class="dd-back"><img src="/art/deuce-wordmark.webp" alt=""></div></div></div>
+ <div class="dd-opts" hidden><button>Keep it</button><button>Risk it</button></div>
+ <button class="dd-reset" hidden>Try again ↺</button>
+ <div role="status"></div></div></div></section>
+ <section class="dd-modes"><div class="wrap"><div><small>The top four</small>
+ <h2>Two jokers.<br>Two deuces.</h2><p>Two jokers and two deuces sit above every other trump. That’s the name, and that’s the fight.</p></div>
+ <div class="dd-four"><img src="/art/face-0.png" alt="Big Joker" width="640" height="912"><img src="/art/face-1.png" alt="two of diamonds" width="640" height="912"><img src="/art/face-2.png" alt="two of spades" width="640" height="912"><img src="/art/face-3.png" alt="Lil Joker" width="640" height="912"></div>
+ <h2 id="feat-title">Four ways to play.</h2><div><details><summary><small>01</small>Classic</summary><p>Bid four and take four for 40 points. Miss your bid and lose 40.</p></details><details><summary><small>02</small>Deuce Deuce Battle</summary><p>Your books turn into damage. If you both go down together, it’s Sudden Death.</p></details><details><summary><small>03</small>Story Mode</summary><p>Help Ace win back the card room, one rival at a time.</p></details><details><summary><small>04</small>Daily Hand</summary><p>Everyone gets the same deal. See how you stack up against King Berto.</p></details></div></div></section>
+ <section class="wrap storyPG dd-close"><img src="/img/games/deuce-deuce-icon.webp" width="112" height="112" alt="Deuce Deuce">
+ <h2>One table. Two seats.</h2><p class="pitch">It started on a 2018 deployment when there weren’t enough people for a full game of Spades.</p><div class="stores"><span class="store" role="img" aria-label="App Store: Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm5 15.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span><small>Coming soon</small><b>App Store</b></span></span><span class="store" role="img" aria-label="Google Play: Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm5 15.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg><span><small>Coming soon</small><b>Google Play</b></span></span></div><p class="g-note">Rules and help live on the <a href="https://playdeucedeuce.github.io/">Deuce Deuce site</a>. English y español.</p></section><section class="wrap cause-sec" aria-labelledby="cause-title">
     <div class="cause-band reveal">
       <picture><source srcset="/art/deuce-staystokedd.webp" type="image/webp"><img class="cause-art" src="/art/deuce-staystokedd.png" width="1400" height="980" alt="The Stay Stokedd deck in Deuce Deuce: a skydiving Big Joker, a snowboarding Lil Joker and icy deuces" loading="lazy"></picture>
       <span class="caps kicker" style="color:var(--gold)">Why 5%</span>
@@ -65,4 +166,20 @@ body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,
       <div class="row" style="justify-content:center"><a class="btn btn-primary" href="https://staystokedd.org" rel="noopener">Visit staystokedd.org</a></div>
     </div>
   </section><div class="wrap"><a class="quiet" href="/support.html?game=deuce-deuce">Get support for Deuce Deuce</a></div><nav class="wrap nextpg"><a class="quiet" href="/games/">All six games</a><a class="strong" href="/chuchazo/">Chuchazo <span aria-hidden="true">→</span></a></nav></main><footer class="site-foot"><div class="wrap"><div class="foot-top"><div><a class="brand" href="/"><img src="/img/icon-512.png" alt="" width="40" height="40"><span>Platano Games</span></a><p>Games made for the mesa, by the mesa.</p><a class="foot-mail" href="mailto:support@platanogames.com">support@platanogames.com</a></div><nav class="foot-links" aria-label="Footer"><a href="/deuce-deuce/">Deuce Deuce</a><a href="/chuchazo/">Chuchazo</a><a href="/islas/">ISLAS</a><a href="/on-the-pass/">On the Pass</a><a href="/not-yet/">Not Yet</a><a href="/kyklos/">Project Kyklos</a><a href="/games/">Games</a><a href="/story/">Our story</a><a href="/impact/">Impact</a><a href="/press.html">Press</a><a href="/support.html">Support</a><a href="/privacy.html">Privacy</a></nav></div>
-  <div class="foot-legal"><span>© 2026 Platano Games</span><button type="button" class="egg" aria-label="Find the coquí"><img loading="lazy" src="/art/coqui.png" alt=""><span hidden>¡Coquí, coquí!</span></button></div></div></footer></body></html>
+  <div class="foot-legal"><span>© 2026 Platano Games</span><button type="button" class="egg" aria-label="Find the coquí"><img loading="lazy" src="/art/coqui.png" alt=""><span hidden>¡Coquí, coquí!</span></button></div></div></footer><script>(()=>{
+ const demo=document.querySelector('.dd-demo'), pair=demo.querySelector('.dd-pair'), hidden=pair.children[1].querySelector('img'), actions=demo.querySelector('.dd-opts'), again=demo.querySelector('.dd-reset'), status=demo.querySelector('[role=status]');
+ const es=document.documentElement.lang.startsWith('es');
+ function show(choice){
+  const open=choice!==-1;
+  hidden.hidden=!open;
+  actions.hidden=open;
+  again.hidden=!open;
+  pair.classList.toggle('open',open);
+  [...pair.children].forEach((card,i)=>card.classList.toggle('won',choice===i));
+  status.textContent=open?(es?['Te quedaste con el dos de espadas. Debajo estaba el Big Joker.','¡Te llevaste el Big Joker! Dejaste el dos de espadas.']:['You kept the two of spades. The Big Joker was underneath.','You got the Big Joker! You passed on the two of spades.'])[choice]:'';
+ }
+ [...actions.children].forEach((button,i)=>button.onclick=()=>{show(i);again.focus({preventScroll:true})});
+ again.onclick=()=>{show(-1);actions.children[0].focus({preventScroll:true})};
+ show(-1);
+})();
+</script></body></html>
