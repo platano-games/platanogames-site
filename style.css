@@ -486,4 +486,89 @@ body.studio{--font:Geist,system-ui,sans-serif;--display:Satoshi,Geist,system-ui,
 .studio .world.w5 .words h2{font-family:var(--font);letter-spacing:-.065em;font-weight:830}
 .studio .world.w5 .strong{font-weight:720}
 .studio .pledges .t strong{font-weight:700;color:#ffcf83}
+.front{background:white;color:#1d1d1f}
+.front .site-head{background:#080809f5;border-bottom:0;color:white}
+.front .site-head .wrap{max-width:1030px;height:56px}
+.front .brand span{color:white;font:600 1rem/1.2 var(--font);letter-spacing:-.035em}
+.front .site-head .brand img{width:32px;height:32px}
+.front .site-nav{gap:clamp(12px,2.4vw,42px)}
+.front .site-nav a{font-size:.84rem;color:var(--paper)}
+.front .site-nav .lang{border:0;color:white}
+.front .mast{color:#fff;background:radial-gradient(ellipse 48% 25% at 50% 100%,#0f3122,transparent),var(--charcoal)}
+.front .mast:before,.front .fruit:before,.front .showpiece:before,.front .w0:before{display:none}
+.front .mast .split{display:block;text-align:center;min-height:0;padding:clamp(38px,5vw,65px) 0 12px}
+.front .mast h1{font-size:clamp(2.4rem,5.7vw,5rem);line-height:1.05;margin:0;letter-spacing:-.034em}
+.front .mast h1 .hl,.front .mast h1 .grad{display:inline;color:inherit}
+.front .mast h1 .hl:last-child{color:var(--leaf)}
+.front .mast p{color:#c1c1c6;font-size:clamp(1.17rem,2vw,1.65rem);margin:14px auto 23px;text-wrap:balance;letter-spacing:-.025em}
+.front .mast .actions,.front .cause-band .row{justify-content:center}
+.front .mast .strong{background:#80efa6;color:#03140a;font-size:.94rem;min-height:44px;padding:12px 22px}
+.front .fruit{width:min(420px,44vw);margin:-7px auto 0;transform:none}
+.front .fruit img{transform:rotate(-9deg);width:100%;height:auto;filter:none}
+.front .fruit:after{width:136%;height:9%;border:0;bottom:0;opacity:1;background:radial-gradient(ellipse,#000b,#85fac72e 38%,transparent 71%)}
+.front #games{padding-top:10px}
+.front .game-link{display:inline-flex;align-items:center;min-height:44px;gap:.42em;font:500 1.05rem/1.25 var(--font);color:#006747;text-decoration:none;letter-spacing:-.02em}
+.front .game-link span{font-size:1.34em}
+.front .game-link:hover{text-decoration:underline;text-underline-offset:4px}
+/* Existing cutting sequence. Its logo and cards remain a single scroll-driven stage. */
+.front #deuce-deuce{background:var(--paper);color:#171719}
+.front #deuce-deuce .split{width:100%;max-width:1100px;margin:auto;display:flex;flex-direction:column;justify-content:center;min-height:0;gap:0;padding:28px 0 0;overflow:clip}
+.motion .front #deuce-deuce .split{top:56px;min-height:calc(100svh - 56px)}
+.front #deuce-deuce .words{padding:0 16px;text-align:center;order:2;margin:0 auto 32px}
+.front #deuce-deuce p{margin:0 auto 8px;color:#1d1d1f;font-size:clamp(1.08rem,2vw,1.65rem);line-height:1.28;letter-spacing:-.03em}
+.front #deuce-deuce .feature{width:min(100%,720px,76svh);margin:0 auto;order:1}
+.front #deuce-deuce .movie .still{border-radius:18px}
+.front .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px;gap:12px;max-width:2000px;margin:auto}
+.front .showpiece{color:white;background:#002a2d;min-width:0}
+.front .showpiece .split{display:block;width:100%;max-width:none;position:relative;min-height:clamp(480px,41vw,660px);text-align:center;padding:clamp(40px,4vw,74px) 15px 0}
+.front .showpiece .words{padding:0;color:white}
+.front .showpiece .words h2{margin:0;font-size:clamp(2.25rem,3.6vw,3.6rem);color:white;text-transform:none;transform:none;text-shadow:none;line-height:1.08}
+.front .showpiece .words p{font-size:clamp(1.06rem,1.6vw,1.42rem);margin:10px auto 5px;color:white;letter-spacing:-.025em;text-wrap:balance}
+.front .showpiece .game-link{color:#b4fadd}
+.front .showpiece .scene>img{height:100%;object-fit:cover;object-position:center;transform:none}
+.front .showpiece .scene:after{background:linear-gradient(#030407ed,#030407ad 29%,transparent 66%)}
+.front .w1.showpiece{background:linear-gradient(#00262b,#004645)}
+.front .domino-art{width:min(115%,750px);position:relative;left:50%;transform:translateX(-50%) rotate(14deg);margin:0;filter:drop-shadow(0 12px 12px #0006)}
+.front .domino-art img{width:100%;display:block}
+.front .w2.showpiece{background:#166e76}
+.front .w2.showpiece .split{isolation:isolate}
+.front .w2.showpiece .split:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#033b46 0%,#064958 24%,transparent 52%);pointer-events:none}
+.front .w2.showpiece .feature{width:min(100%,530px);position:absolute;bottom:0;left:50%;transform:translateX(-50%);margin:0}
+.front .showpiece .island{mask-image:none;border-radius:0;background:transparent;overflow:hidden}
+.front .showpiece .island .sea{bottom:-13%;transform:none}
+.front .showpiece .island .shine{top:35%}
+.front .showpiece .island .beam{top:22%}
+
+@media(max-width:800px){
+ .front .site-head .wrap{max-width:100%}
+ .front .site-nav{gap:8px}
+ .front .site-nav .lang{order:-1}
+ .front .drop summary{font-size:0;padding:12px;width:44px;min-height:44px}
+ .front .drop summary:before{content:'';display:block;border-block:2px solid white;height:10px;margin-top:5px}
+ .front .mast .split{padding:36px 0 12px}
+ .front .mast h1{font-size:clamp(2.12rem,12vw,4rem)}
+ .front .mast h1 .hl{display:block}
+ .front .mast p{font-size:clamp(1rem,4.8vw,1.38rem);margin:19px auto}
+ .front .fruit{width:min(80vw,365px);margin:0 auto}
+ .front .shelf{grid-template-columns:1fr;padding:9px 0;gap:9px}
+ .front .showpiece .split{min-height:clamp(440px,115vw,545px);padding-top:34px}
+ .front .showpiece .words h2{font-size:clamp(2.1rem,9.5vw,3rem)}
+ .front .domino-art{margin-top:18px;width:min(117%,600px)}
+ .front .w2.showpiece .feature{width:min(100%,470px)}
+
+}
+@media(max-height:690px),(prefers-reduced-motion:reduce){.motion .front #deuce-deuce .split{top:auto;min-height:0}}
+.front .showpiece{overflow:hidden}
+.front .showpiece .island .sea{left:0}
+.front .showpiece.w2 .feature{max-width:min(100%,500px)}
+.front .showpiece.w2 .split{min-height:clamp(505px,44vw,650px)}
+@media(max-width:800px){
+ .front .showpiece.w2 .feature{max-width:min(100%,435px)}
+ .front .showpiece.w2 .split{min-height:clamp(469px,125vw,550px)}
+}
+@media(max-width:370px){
+ .front .mast h1{font-size:11.7vw}
+ .front .site-head .brand span{font-size:.9rem}
+}
+
 @font-face{font-family:Satoshi;src:url("/fonts/Satoshi-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
