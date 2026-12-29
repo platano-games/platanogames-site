@@ -264,6 +264,10 @@
     piles.forEach(function (p, n) {
       if (!p.visible) return;
       var r = p.el.getBoundingClientRect(), q = (vh - (r.top + r.height / 2)) / vh;   // 0 as it comes up from the bottom, 1 at the top
+      if (p.el.hasAttribute('data-home-deal')) {
+        // Finish while the row still sits below the navigation, then hold it.
+        q = Math.min(1, q * 1.48);
+      }
       setPhase(p, q < 0.38 ? 0 : 1);
       if (p.phase) {
         if (q !== lastQ[n]) p.still = false; lastQ[n] = q;
