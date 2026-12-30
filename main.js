@@ -30,73 +30,154 @@
 
 /* Support form: sends through Formspree, which emails it to support@platanogames.com. If that fails, it falls back to opening the visitor's mail app. */
 (function () {
-  var form = document.getElementById('supportForm');
+  // Translate this page in place. Unsent details never enter a URL, history
+  // state, storage, or a network request. The existing submit path stays explicit.
+  const form = document.getElementById('supportForm');
   if (!form) return;
-  var TO = 'support@platanogames.com';
-  var ENDPOINT = 'https://formspree.io/f/mkjbrnzb';
-  var sendBtn = form.querySelector('button[type=submit]');
-  var done = document.getElementById('formDone');   // must come before doneH/doneP, which look inside it
-  var doneH = done.querySelector('.fdone-h'), doneP = done.querySelector('.fdone-h + p');
-  var ES = document.documentElement.lang === 'es';
-  var last = '';
-  function val(n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
-  function setErr(id, field, msg) {
-    var box = field.closest('.field'), p = document.getElementById(id);
-    p.textContent = msg || ''; box.classList.toggle('bad', !!msg);
-    if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
-  }
-  var email = form.elements.email, msg = form.elements.message;
-  email.addEventListener('input', function () { setErr('e-email', email, ''); });
-  msg.addEventListener('input', function () { setErr('e-msg', msg, ''); });
-  // a helpful guess at the phone, only as a placeholder: nothing is sent anywhere until they press Send
-  var ua = navigator.userAgent, dev = form.elements.device;
-  if (/iPhone/.test(ua)) { var m = ua.match(/OS (\d+)[_.](\d+)/); dev.placeholder = 'iPhone' + (m ? ', iOS ' + m[1] + '.' + m[2] : '') + (ES ? ' (¿cuál modelo?)' : ' (which model?)'); }
-  else if (/Android/.test(ua)) { var a = ua.match(/Android ([\d.]+)/); dev.placeholder = 'Android' + (a ? ' ' + a[1] : '') + (ES ? ' (¿cuál teléfono?)' : ' (which phone?)'); }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var ok = true, first = null;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { setErr('e-email', email, val('email') ? (ES ? 'Ese email no se ve bien.' : 'That email doesn’t look right.') : (ES ? 'Pon tu email pa’ que podamos contestarte.' : 'Add your email so we can write back.')); ok = false; first = first || email; }
-    if (val('message').length < 10) { setErr('e-msg', msg, ES ? 'Cuéntanos un poquito más: una o dos oraciones es perfecto.' : 'Tell us a little more: a sentence or two is perfect.'); ok = false; first = first || msg; }
-    if (!ok) { first.focus(); return; }
-    var game = (form.querySelector('input[name=game]:checked') || {}).value || '';
-    var topic = (form.querySelector('input[name=topic]:checked') || {}).value || '';
-    var lines = [
-      val('message'), '', '—',
-      'Game: ' + game, 'Topic: ' + topic,
-      'Name: ' + (val('name') || '—'), 'Reply to: ' + val('email'),
-      'Phone: ' + (val('device') || '—'), 'App version: ' + (val('version') || '—'), 'Language: ' + (ES ? 'Español' : 'English')
-    ];
-    last = lines.join('\n');
-    var subject = '[' + game + '] ' + topic + ': ' + val('message').replace(/\s+/g, ' ').slice(0, 50);
-    function openMail() {
-      window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(last);
-      doneH.textContent = ES ? '¡Gracias! Tu app de correo ya debería estar abierta.' : '¡Gracias! Your mail app should be open now.';
-      done.hidden = false; done.focus();
+  setupSupport(form);
+  let switching = false;
+  document.addEventListener('click', async function (event) {
+    const link = event.target.closest('a.lang');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    const current = document.getElementById('supportForm');
+    const submit = current.querySelector('[type=submit]');
+    if (switching || submit.disabled) return;
+    const url = new URL(link.href);
+    const target = link.hreflang;
+    const expected = target === 'es' ? '/es/support.html' : '/support.html';
+    if (url.origin !== location.origin || url.pathname !== expected) return;
+    const lang = document.documentElement.lang;
+    const anchor = current.getBoundingClientRect().top;
+    const done = current.querySelector('#formDone');
+    const status = document.getElementById('languageStatus');
+    status.textContent = '';
+    link.setAttribute('aria-busy','true');
+    switching = true;
+    try {
+      // Request the public translation only. If it cannot load, leave the draft alone.
+      const response = await fetch(expected, {mode:'same-origin', redirect:'error', referrerPolicy:'no-referrer'});
+      if (!response.ok) throw Error('translation unavailable');
+      const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+      const next = page.getElementById('supportForm');
+      if (!next || page.documentElement.lang !== target || !page.querySelector('a.lang') ||
+          !page.getElementById('languageStatus')) throw Error('unexpected translation');
+      if (submit.disabled) return;
+      // Read values after the fetch so typing while it loads is preserved too.
+      const game = current.elements.namedItem('game').value;
+      const topic = current.elements.namedItem('topic').value;
+      for (const key of ['name','email','device','version','message','_gotcha','topic','game']) {
+        const source = current.elements.namedItem(key);
+        if (source) next.elements.namedItem(key).value = source.value;
+      }
+      if (next.elements.namedItem('game').value !== game ||
+          next.elements.namedItem('topic').value !== topic) throw Error('different form options');
+      if (url.searchParams.has('game') || location.search.includes('game=') ||
+          game !== next.querySelector('[name=game][checked]').value) {
+        url.searchParams.set('game',game.toLowerCase().replaceAll(' ','-'));
+      }
+      // Leave browser Back pointing to the player's previous page.
+      history.replaceState(null,'',url.pathname + url.search);
+      document.documentElement.lang = target;
+      document.title = page.title;
+      for (const key of ['link[rel=canonical]','meta[name=description]','meta[property="og:url"]',
+        'meta[property="og:locale"]','meta[property="og:title"]','meta[property="og:description"]',
+        'meta[name="twitter:title"]','meta[name="twitter:description"]']) {
+        const old = document.querySelector(key), translated = page.querySelector(key);
+        if (old && translated) old.replaceWith(translated);
+      }
+      const open = Array.from(document.querySelectorAll('.faq details'), item => item.open);
+      const sent = !done.hidden && done.querySelector('p:not(.fdone-h)').hidden;
+      document.body.replaceChildren(...page.body.childNodes);
+      document.querySelectorAll('.faq details').forEach((item,i)=>item.open=!!open[i]);
+      next.classList.add('in');
+      setupSupport(next);
+      if (sent) {
+        const receipt = document.getElementById('formDone');
+        receipt.querySelector('.fdone-h').textContent = target==='es' ?
+          '¡Gracias! Tu mensaje ya va de camino.' : '¡Gracias! Your message is on its way to us.';
+        receipt.querySelector('p:not(.fdone-h)').hidden = true;
+        receipt.hidden = false;
+      }
+      document.querySelector('a.lang').focus({preventScroll:true});
+      if(anchor < 90) scrollBy({top:next.getBoundingClientRect().top-anchor,behavior:'instant'});
+    } catch {
+      status.textContent = lang === 'es' ?
+        'No se pudo cambiar el idioma. Tu mensaje sigue aquí. Vuelve a intentarlo.' :
+        'Couldn’t change language. Your message is still here. Please try again.';
+    } finally {
+      switching = false;
+      link.removeAttribute('aria-busy');
     }
-    if (!window.fetch) { openMail(); return; }
-    sendBtn.disabled = true; sendBtn.textContent = ES ? 'Enviando…' : 'Sending…';
-    fetch(ENDPOINT, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        _subject: subject, email: val('email'), name: val('name'), game: game, topic: topic,
-        phone: val('device'), app_version: val('version'), message: val('message'), language: ES ? 'Español' : 'English', _gotcha: val('_gotcha')
-      })
-    }).then(function (r) {
-      if (!r.ok) throw new Error('send failed');
-      form.reset();
-      doneH.textContent = ES ? '¡Gracias! Tu mensaje ya va de camino.' : '¡Gracias! Your message is on its way to us.';
-      if (doneP) doneP.hidden = true;
-      done.hidden = false; done.focus();
-    }).catch(openMail).then(function () {
-      sendBtn.disabled = false; sendBtn.textContent = ES ? 'Enviar' : 'Send it';
+  });
+  function setupSupport(form) {
+    var TO = 'support@platanogames.com';
+    var ENDPOINT = 'https://formspree.io/f/mkjbrnzb';
+    var sendBtn = form.querySelector('button[type=submit]');
+    var done = document.getElementById('formDone');   // must come before doneH/doneP, which look inside it
+    var doneH = done.querySelector('.fdone-h'), doneP = done.querySelector('.fdone-h + p');
+    var ES = document.documentElement.lang === 'es';
+    var last = '';
+    function val(n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
+    function setErr(id, field, msg) {
+      var box = field.closest('.field'), p = document.getElementById(id);
+      p.textContent = msg || ''; box.classList.toggle('bad', !!msg);
+      if (msg) field.setAttribute('aria-invalid', 'true'); else field.removeAttribute('aria-invalid');
+    }
+    var email = form.elements.email, msg = form.elements.message;
+    email.addEventListener('input', function () { setErr('e-email', email, ''); });
+    msg.addEventListener('input', function () { setErr('e-msg', msg, ''); });
+    // a helpful guess at the phone, only as a placeholder: nothing is sent anywhere until they press Send
+    var ua = navigator.userAgent, dev = form.elements.device;
+    if (/iPhone/.test(ua)) { var m = ua.match(/OS (\d+)[_.](\d+)/); dev.placeholder = 'iPhone' + (m ? ', iOS ' + m[1] + '.' + m[2] : '') + (ES ? ' (¿cuál modelo?)' : ' (which model?)'); }
+    else if (/Android/.test(ua)) { var a = ua.match(/Android ([\d.]+)/); dev.placeholder = 'Android' + (a ? ' ' + a[1] : '') + (ES ? ' (¿cuál teléfono?)' : ' (which phone?)'); }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var ok = true, first = null;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { setErr('e-email', email, val('email') ? (ES ? 'Ese email no se ve bien.' : 'That email doesn’t look right.') : (ES ? 'Pon tu email pa’ que podamos contestarte.' : 'Add your email so we can write back.')); ok = false; first = first || email; }
+      if (val('message').length < 10) { setErr('e-msg', msg, ES ? 'Cuéntanos un poquito más: una o dos oraciones es perfecto.' : 'Tell us a little more: a sentence or two is perfect.'); ok = false; first = first || msg; }
+      if (!ok) { first.focus(); return; }
+      var game = (form.querySelector('input[name=game]:checked') || {}).value || '';
+      var topic = (form.querySelector('input[name=topic]:checked') || {}).value || '';
+      var lines = [
+        val('message'), '', '—',
+        'Game: ' + game, 'Topic: ' + topic,
+        'Name: ' + (val('name') || '—'), 'Reply to: ' + val('email'),
+        'Phone: ' + (val('device') || '—'), 'App version: ' + (val('version') || '—'), 'Language: ' + (ES ? 'Español' : 'English')
+      ];
+      last = lines.join('\n');
+      var subject = '[' + game + '] ' + topic + ': ' + val('message').replace(/\s+/g, ' ').slice(0, 50);
+      function openMail() {
+        window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(last);
+        doneH.textContent = ES ? '¡Gracias! Tu app de correo ya debería estar abierta.' : '¡Gracias! Your mail app should be open now.';
+        done.hidden = false; done.focus();
+      }
+      if (!window.fetch) { openMail(); return; }
+      sendBtn.disabled = true; sendBtn.textContent = ES ? 'Enviando…' : 'Sending…';
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          _subject: subject, email: val('email'), name: val('name'), game: game, topic: topic,
+          phone: val('device'), app_version: val('version'), message: val('message'), language: ES ? 'Español' : 'English', _gotcha: val('_gotcha')
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send failed');
+        form.reset();
+        doneH.textContent = ES ? '¡Gracias! Tu mensaje ya va de camino.' : '¡Gracias! Your message is on its way to us.';
+        if (doneP) doneP.hidden = true;
+        done.hidden = false; done.focus();
+      }).catch(openMail).then(function () {
+        sendBtn.disabled = false; sendBtn.textContent = ES ? 'Enviar' : 'Send it';
+      });
     });
-  });
-  document.getElementById('copyMsg').addEventListener('click', function () {
-    var b = this;
-    if (navigator.clipboard) navigator.clipboard.writeText(last).then(function () { b.textContent = ES ? 'Copiado' : 'Copied'; });
-  });
+    document.getElementById('copyMsg').addEventListener('click', function () {
+      var b = this;
+      if (navigator.clipboard) navigator.clipboard.writeText(last).then(function () { b.textContent = ES ? 'Copiado' : 'Copied'; });
+    });
+  }
 })();
 
 /* Deuce Deuce: the splash cards start in one pile and fan out as the spread scrolls into view.

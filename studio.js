@@ -17,14 +17,43 @@ function deal(el,t){
 function phase(el,n,t){
  el.dataset.phase=n; el.querySelector('.beam').style.transform='rotate('+(t*320-174)+'deg)';
 }
+// Use the same scroll track at every height. On a short screen pin the
+// bottom of an oversized panel so its lower controls remain reachable.
+const header=document.querySelector('.site-head');
+const tracks=new Map();
+function measureTracks(){
+ const start=header ? header.offsetHeight : 0;
+ for(const scene of scenes){
+  if(!scene.classList.contains('hold'))continue;
+  const panel=scene.querySelector('.split');
+  if(!panel)continue;
+  const top=Math.min(start,innerHeight-panel.offsetHeight);
+  panel.style.top=reduce.matches?'':top+'px';
+  const travel=scene.offsetHeight-panel.offsetHeight;
+  const distance=Math.max(1,(travel+start-top)/1.13);
+  const previous=tracks.get(scene);
+  if(previous&&previous.start===start&&previous.distance===distance)continue;
+  const offset=start-scene.getBoundingClientRect().top;
+  const progress=Number(scene.style.getPropertyValue('--view'));
+  // A resize should not advance a beat. Anchor the playhead at this scroll
+  // position and keep both ends of the new track reachable in either direction.
+  const pivot=previous&&offset>0&&offset<distance&&progress>0&&progress<1;
+  tracks.set(scene,{start,distance,pivot:pivot?offset:0,progress:pivot?progress:0});
+ }
+}
+function trackProgress(track,top){
+ const x=track.start-top;
+ if(track.pivot&&x<=track.pivot)return clamp(x/track.pivot)*track.progress;
+ return track.progress+(1-track.progress)*clamp((x-track.pivot)/(track.distance-track.pivot));
+}
 let busy=false;
 function paint(){
  busy=false;
  for(const e of scenes){
  const box=e.getBoundingClientRect(),h=innerHeight,still=reduce.matches;
  if(!still&&(box.bottom< -200||box.top>h+200))continue;
- const sticky=e.classList.contains('hold')&&getComputedStyle(e.querySelector('.split')).position==='sticky';
- const t=still?1:sticky?clamp((68-box.top)/Math.max(1,box.height-h+68)*1.13):clamp((h*.82-box.top)/(h*.7+box.height*.36));
+ const track=tracks.get(e);
+ const t=still?1:track?trackProgress(track,box.top):clamp((h*.82-box.top)/(h*.7+box.height*.36));
  e.style.setProperty('--view',still?0:t);
  e.style.setProperty('--light',still?.54:.45+Math.sin(t*37)*.22);
  let mov=e.querySelector('.movie');if(mov&&mov.dataset.ready){mov.classList.toggle('active-cut',!still);if(!still)deal(mov,t)}
@@ -32,9 +61,15 @@ function paint(){
  }
 }
 function queue(){if(!busy){busy=true;requestAnimationFrame(paint)}}
-function mode(){document.documentElement.classList.toggle('motion',!reduce.matches);paint()}
+function mode(){document.documentElement.classList.toggle('motion',!reduce.matches);tracks.clear();measureTracks();paint()}
+function resized(){measureTracks();queue()}
+if(document.querySelector('.hold')&&'ResizeObserver' in window){
+ const observer=new ResizeObserver(resized);
+ for(const scene of scenes)if(scene.classList.contains('hold'))observer.observe(scene.querySelector('.split'));
+ if(header)observer.observe(header);
+}
 all('.movie').forEach(el=>Promise.all(all('img.layer',el).map(im=>im.decode())).then(()=>{el.dataset.ready='yes';queue()}).catch(()=>{}));
-mode();reduce.addEventListener('change',mode);addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);
+mode();reduce.addEventListener('change',mode);addEventListener('scroll',queue,{passive:true});addEventListener('resize',resized);
 all('.playground').forEach(p=>{
  const buttons=all('.choices button',p),cap=p.querySelector('[aria-live]'),pic=p.querySelector('.detailpic'),isle=p.querySelector('.island');
  buttons.forEach((b,i)=>b.addEventListener('click',()=>{
@@ -44,13 +79,22 @@ all('.playground').forEach(p=>{
  }));
  if(isle)phase(isle,0,0)
 });
-const egg=document.querySelector('.egg');if(egg)egg.onclick=()=>{egg.querySelector('span').hidden=!egg.querySelector('span').hidden};
-const menu=document.querySelector('.drop');
-if(menu){document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false})}
+// Delegate shared controls so switching Support in place keeps one set of listeners.
+document.addEventListener('keydown',event=>{
+ const menu=document.querySelector('.drop[open]');
+ if(event.key==='Escape'&&menu){menu.open=false;menu.querySelector('summary').focus()}
+});
+document.addEventListener('click',event=>{
+ const menu=document.querySelector('.drop[open]');
+ if(menu&&!menu.contains(event.target))menu.open=false;
+ const egg=event.target.closest('.egg');
+ if(egg){const text=egg.querySelector('span');text.hidden=!text.hidden}
+});
 const lang=document.querySelector('a.lang');
 if(lang){
 const anchors=all('main [id].world, main section[id],main .playground[id]');
-lang.addEventListener('click',()=>{
+lang.addEventListener('click',event=>{
+ if(event.defaultPrevented||document.getElementById('supportForm'))return;
  const active=anchors.filter(e=>e.getBoundingClientRect().top<=innerHeight*.5).pop();
  const ratio=active&&active.getBoundingClientRect().bottom>0?(active.getBoundingClientRect().top-68)/active.offsetHeight:null;
  const token=ratio!==null?[active.id,ratio.toFixed(5)]:['', (scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(5)];
